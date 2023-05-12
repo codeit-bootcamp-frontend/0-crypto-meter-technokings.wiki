@@ -22,6 +22,16 @@ https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings
 ![Frame 30](https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/5a194968-fabe-4cdc-95db-ff32d75ee69e)
     
 4. 브랜치 생성후 작업
+
+  #### 방법 (현재)
+
+  - 현재 repo를 fork 딴다. 
+    - 그럼 현재 repo가 upstream, 본인 repo에 있는 fork repo가 origin 
+    - fork repo를 로컬에 clone한 뒤
+    - dev 브랜치를 기준으로 feature 브랜치 등을 분기해서 작업을 끝내고 `git push origin feature` 후에 origin feature 브랜치에서 바로 upstream dev로 PR 날리기
+
+  #### 기본적인 브랜칭 전략 (원래)
+
     1. 내가 작업할 브랜치 새로 분기 
         작업 내용에 따라 main에서 분기할 수도, (main bug hotfix) dev에서 분기할 수도(새 기능, dev 브랜치 버그픽스, 리팩토링 등) 있습니다.
         `git branch refactor/delete_irrelevants/#3` 
