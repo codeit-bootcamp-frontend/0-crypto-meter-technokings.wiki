@@ -117,3 +117,75 @@ https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings
 리뷰어가 코드리뷰가 끝나면 Approve 후 마지막에 리뷰한 리뷰어가 Merge하도록 합니다.
 
 리뷰어가 바로 Approve하지 않고 변경사항을 Request하는 경우 해당 PR을 올린 Assignee가 코드를 수정 후 리뷰를 재요청하도록 합니다.
+
+
+# Convention & Rules
+
+## 네이밍 컨벤션 
+
+### 변수
+
+#### case
+
+- 일반변수: `camelCase`
+- 상수: `SCREAM_SNAKE_CASE`
+
+#### convention
+
+- 명사로 작성한다.
+- 예외) boolean 변수는 is~ has~ includes~ 등의 현재형 동사로 시작한다.
+
+### 함수
+
+#### case
+
+- `camelCase`
+
+#### convention
+
+- 현재형 동사 + 명사로 작성한다.
+- 핸들러함수: `handle~`로 시작한다.
+
+### 컴포넌트
+
+#### case
+
+- `PascalCase`
+
+#### convention
+
+- 두 단어 이상의 조합으로 작성한다.
+    
+    ```jsx
+    LoginPage.tsx
+    HomeButton.tsx
+    ```
+    
+- Styled Component: `S~`로 시작한다.
+    
+    ```jsx
+    export const Sdiv = styled.`
+    ...
+    margin-top: ${({mgt}) => mgt ?? '0'};
+    ${({ct}) => css`display: flex; justify-content: center, align-items: center`};
+    ....
+    `
+    ```
+
+### 파일
+
+#### case
+
+- 컴포넌트: `PascalCase.jsx`
+- 일반 파일 : 전부 소문자로 작성한다. 단어와 단어 사이는 dot으로 구분한다.
+    
+    ```jsx
+    axios.instance.js
+    ```
+
+### 폴더
+
+#### case
+
+- 컴포넌트, 페이지 폴더: `PascalCase`
+- 일반 폴더: 소문자, 복수형, `kebab-case` (예: components, pages, hooks, …)
