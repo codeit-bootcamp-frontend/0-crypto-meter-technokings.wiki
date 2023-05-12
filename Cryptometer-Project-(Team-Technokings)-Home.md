@@ -501,15 +501,15 @@ git push ... #로 origin 브랜치에 넣기
 # R & R
 
 1. 컴포넌트 스켈레톤 제작
-- 스타일 @조세영 (케니)
+- 스타일 [@케니](https://github.com/SeyoungCho)
     - 디자인 시스템
     - 마이크로 컴포넌트 제작
     - 전역 스타일 지정
-- 인터페이스 설계 @0기_1반_헨리
+- 인터페이스 설계 [@헨리](https://github.com/wooleejaan?tab=repositories)
     - mock.json
     - 각 컴포넌트 별 상태, prop 등 지정
-- 공통 컴포넌트 제작 @0기_1반_이안
-- 기타 정적인 컴포넌트 제작(차트 칸 기본 컴포넌트 등) @0기_1반_이안
+- 공통 컴포넌트 제작 [@이안](https://github.com/drizzle96)
+- 기타 정적인 컴포넌트 제작(차트 칸 기본 컴포넌트 등) [@이안](https://github.com/drizzle96)
 
 2. 페이지 구성
 - 컴포넌트 조립
