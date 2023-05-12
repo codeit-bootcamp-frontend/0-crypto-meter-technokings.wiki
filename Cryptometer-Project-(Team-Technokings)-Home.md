@@ -497,3 +497,181 @@ git push ... #로 origin 브랜치에 넣기
 - Axios
     - 커스텀 인스턴스를 만들어 추상화 및 서비스에 맞는 요청과 응답 세팅이 용이하다.
     - 사용방법이 직관적이라 팀 프로젝트에 적합하다.
+
+# R & R
+
+1. 컴포넌트 스켈레톤 제작
+- 스타일 @조세영 (케니)
+    - 디자인 시스템
+    - 마이크로 컴포넌트 제작
+    - 전역 스타일 지정
+- 인터페이스 설계 @0기_1반_헨리
+    - mock.json
+    - 각 컴포넌트 별 상태, prop 등 지정
+- 공통 컴포넌트 제작 @0기_1반_이안
+- 기타 정적인 컴포넌트 제작(차트 칸 기본 컴포넌트 등) @0기_1반_이안
+
+2. 페이지 구성
+- 컴포넌트 조립
+- 반응형
+    - 스타일
+    - 추가 컴포넌트 (ex. 모달)
+- 애니메이션
+
+3. 기능 구현
+- API
+- 페이지네이션
+- SNS 공유 링크
+- 전역 상태 관리
+- 차트
+
+4. 테스트 및 배포
+- dev 서버 운영
+    - 지속적인 테스팅
+    - 버그 리포팅
+
+# 요구사항 분석
+
+## 요구사항
+
+1. 사용자는 어떤 코인을 언제 얼마나(금액 기준으로) 샀는지 설정할 수 있다.
+    1. 구매한 금액을 직접 입력할 수 있다.
+    2. 구매한 날짜를 선택할 수 있다.
+    3. 구매한 코인을 선택할 수 있다.
+    4. 구매한 금액을 chip(5000원, 10000원 등)을 통해 설정할 수 있다.
+2. 사용자는 전체 코인의 현재 현황을 테이블로 확인할 수 있다.
+    1. 보여지는 컬럼
+        1. 화폐 이름(로고포함)
+        2. 변동 폭
+        3. 거래량
+        4. 총 시가
+        5. 현재가
+    2. 테이블을 컬럼별로 정렬할 수 있다.
+3. 사용자는 선택한 코인의 정보를 차트로 확인할 수 있다.
+    1. 기간별 차트를 선택할 수 있다. (일봉, 주봉, 월봉, 1년, 전체)
+    2. 마우스로 차트상 특정 시점을 갖다대면 당시 날짜와 가격을 확인기능
+4. 사용자는 선택한 코인 정보를 SNS로 공유할 수 있다.
+5. 사용자는 한 번 계산된 과거와 현재 시세 차이를 다시 계산할 수 있다.
+6. 사용자는 기준이 되는 화폐 단위를 바꿀 수 있다.
+7. 사용자는 본인의 계산 기록을 확인할 수 있다.
+    1. 계산 기록을 모두 지울 수 있다.
+
+### 컴포넌트 구상
+
+smart/dumb component architecture strategy (비즈니스 로직과 뷰 로직을 분리)
+
+- dumb(스타일 ⇒ 스타일드 컴포넌트 조합해서) smart(로직)
+
+컴포넌트의 로직과 스타일을 분리시켜 효율적인 디버깅 및 수정을 가능하게 합니다.
+
+```jsx
+export const HistoryButton = () =>{
+// 로직을 통해 prop를 만들어
+	const handleClickSearchRecord = ()=>{...};
+	const containerProps = { onClick: handleClickSearchRecord,  };
+	return (
+		<ButtonContainer {...containerProps}/>	
+	)
+}
+```
+
+```jsx
+export const ButtonContainer = ({onClick, isDown?})=>{
+	return (
+		<SDiv pdt={40} ct onClick={onClick}>
+			...
+			<SText>{isDown ? "down" : "up"}</SText>
+		</SDiv>
+	);
+}
+```
+
+- 공통 컴포넌트
+    - 가격 설정 버튼
+    
+    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f8a4539d-8726-4569-86ab-6cd54476d9b7/Untitled.png)
+    
+    - chip
+    
+    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8ba21ca1-4a4b-4fc2-b684-10e26c032a9d/Untitled.png)
+    
+    - 유틸리티 버튼
+    
+    ![스크린샷 2023-05-12 오전 11.10.38.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/101cc8db-8020-46d3-83ea-c42403d34e37/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2023-05-12_%E1%84%8B%E1%85%A9%E1%84%8C%E1%85%A5%E1%86%AB_11.10.38.png)
+    
+    - select 버튼
+    
+    ![스크린샷 2023-05-12 오전 11.12.13.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d3ae1fb9-985f-4d02-b7c9-ab073b541b55/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2023-05-12_%E1%84%8B%E1%85%A9%E1%84%8C%E1%85%A5%E1%86%AB_11.12.13.png)
+    
+    - input
+    
+    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d16035de-629d-4264-9758-ca180fa56e82/Untitled.png)
+    
+    - filter icon
+    
+    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/61ea09b9-aadd-4123-b254-c0c2482c1080/Untitled.png)
+    
+    - sns icon
+    
+    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/cec4e9b2-d796-4dc5-a6fc-84a5cb623583/Untitled.png)
+    
+    - navigate 버튼
+    
+    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/281cf7af-6d49-4738-9e5d-e7e229b5f794/Untitled.png)
+    
+    - Logo
+    
+    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/116ae635-e56f-4889-a4be-02c93614bef5/Untitled.png)
+    
+- 페이지 구성 컴포넌트
+    - 헤더
+    
+    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/acbe8cb3-29c5-4c78-a041-d8d4dc4576fc/Untitled.png)
+    
+    - 입력 창
+        
+        ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f2136a9f-33e3-4509-88b2-eacb06643583/Untitled.png)
+        
+    
+    - 차트
+    
+    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/fa36adcc-2f1c-4815-ad27-4513c76a022a/Untitled.png)
+    
+    - 테이블
+    
+    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/161dfd45-a7fd-4c6a-9bf7-1d86857e9c75/Untitled.png)
+
+## 전역 상태로 관리할 변수들
+
+- coinList: 지금까지 /coins/markets 요청으로 받아온 코인 리스트(페이지네이션)
+- selectedCoinId: 현재 선택된 코인의 id
+
+```jsx
+const [selectedCoinId, setSelectedCoinId] = useState<string>("");
+```
+
+- currency (원, 달러)
+
+GET /coins/markets 요청으로만, 이 요청으로 받은 데이터들을 전역 상태로 관리한다. 
+
+- 입력보드에서는 스크롤해서 페이지네이션
+- 전체 테이블에서는 버튼 클릭으로 페이지네이션
+
+두 상태는 전역으로 관리되므로 싱크가 맞음. 
+
+selected의 경우 불러온 전역 데이터 중에서 id 값 찾아서 불러오면 됨. 
+
+왜 이렇게 하냐면, 
+
+전체 테이블에서 데이터 받아오는 것과 입력보드에서 데이터 받아오는 걸 GET 요청 분리하는 것보다 
+
+전역으로 관리하면 하나의 get 요청으로 데이터를 관리할 수 있다. 
+
+로고와 이름만 받아올 수 있는 api가 있으면 따로 해도 되는데, 없다면 위와 같이 관리하는 게 더 낫다. 
+
+또는 코인 이름과 아이디만 리스트에 담아 static한 json파일로 만들어서 data폴더안에 넣어두는것도 고려해볼 수 있음. 이 방법의 장점은 select 태그 안에서 get 요청을 하지 않아도 되고, 필요한 부분만 렌더링할 수 있음.
+
+selectedCoinId를 가지고 
+
+- GET /coins/{selectedCoinId}/market_chart
+- GET /coins/{selectedCoinId}/market_chart/range
