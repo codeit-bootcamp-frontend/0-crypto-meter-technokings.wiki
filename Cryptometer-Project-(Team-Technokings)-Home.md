@@ -500,6 +500,25 @@ git push ... #로 origin 브랜치에 넣기
 
 # R & R
 
+## Chores
+
+[@케니](https://github.com/SeyoungCho) 
+- Netlify 배포 관리
+- README 업데이트
+- 슬랙 관리(운영질문, 학습질문, 프로젝트 관련 질문 담당)
+
+[@헨리](https://github.com/wooleejaan?tab=repositories)
+- GitHub 위키
+- 공용 레포
+- GitHub 프로젝트(칸반보드, 로드맵)
+
+[@이안](https://github.com/drizzle96)
+- 회의록 작성 및 업로드
+- 노션 관리(멘토링 때 질문 정리해서 올리기 등, 팀 문서 관리)
+
+
+## Development 
+
 1. 컴포넌트 스켈레톤 제작
 - 스타일 [@케니](https://github.com/SeyoungCho)
     - 디자인 시스템
@@ -687,3 +706,28 @@ selectedCoinId를 가지고
 
 - GET /coins/{selectedCoinId}/market_chart
 - GET /coins/{selectedCoinId}/market_chart/range
+
+# Schedule Plan
+
+## **컴포넌트 스켈레톤 제작(~5/16)**
+
+- 스타일링
+- 인터페이스 설계
+- 공통 컴포넌트 제작
+- 기타 정적 컴포넌트 제작
+
+## **페이지 구성(~5/19)**
+
+- 컴포넌트 조립
+- 반응형
+    - 스타일
+    - 추가 컴포넌트 (ex, 모달)
+- 애니메이션
+
+## **기능 구현(~5/23)**
+
+- API
+- 페이지네이션
+- SNS 공유 링크
+- 전역 상태 관리
+- 차트
