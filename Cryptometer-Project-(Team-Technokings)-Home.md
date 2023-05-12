@@ -23,25 +23,16 @@ https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings
     
 4. 브랜치 생성후 작업
     1. 내가 작업할 브랜치 새로 분기 
-        
         작업 내용에 따라 main에서 분기할 수도, (main bug hotfix) dev에서 분기할 수도(새 기능, dev 브랜치 버그픽스, 리팩토링 등) 있습니다.
-        
         `git branch refactor/delete_irrelevants/#3` 
-        
         `git checkout(or switch) refactor/delete_irrelevants/#3`
-        
-        OR
-        
-        `git checkout -b refactor/delete_irrelevants/#3`
-        
-        OR
-        
+        OR        
+        `git checkout -b refactor/delete_irrelevants/#3`        
+        OR        
         `git switch -c refactor/delete_irrelevants/#3`
         
-    2. 작업 완료 후 push
-        
+    2. 작업 완료 후 push        
         `git push origin refactor/delete_irrelevants/#3`
         
-5. PR날리기
-    
+5. PR날리기    
     작업한 브랜치 → dev 또는 main 브랜치
