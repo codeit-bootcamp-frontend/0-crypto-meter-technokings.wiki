@@ -189,3 +189,237 @@ https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings
 
 - 컴포넌트, 페이지 폴더: `PascalCase`
 - 일반 폴더: 소문자, 복수형, `kebab-case` (예: components, pages, hooks, …)
+
+
+## 폴더 구조
+
+```markdown
+	
+ ├─ src/
+ │  ├─ assets/
+ │  │  └─ favicon.svg
+ │  ├─ components/
+ │  │  ├─ ToggleButton
+ │  │  │  └─ ToggleButton.js
+ │  │  ├─ FilterChip
+ │  │  │  └─ FilterChip.js
+ │  │  └─ index.js
+ │  ├─ (contexts)
+ │  ├─ data/
+ │  ├─ services/
+ │  ├─ styles/
+ │  │  ├─ colors.js
+ │  │  └─ styled.components.js
+ │  ├─ utils/
+ │  ├─ App.css
+ │  ├─ App.jsx
+ │  └─ main.jsx
+```
+
+- assets: 이미지, 폰트 등
+- components: 컴포넌트
+- data: 정적인 고유 데이터 (mock.json, maps 등)
+- services: api 관련 기능들
+- styles: 공용 스타일 관련 폴더
+- utils: 공용 유틸리티 함수들
+- Main.jsx: 엔트리포인트
+- App.jsx: 메인 앱
+- App.css: 메인 앱 스타일 (reset 포함)
+
+## 커밋 컨벤션
+
+<ul>
+<li><code>feat</code>: 새로운 기능(기능 구현)</li>
+<li><code>fix</code>: 버그 수정</li>
+<li><code>docs</code>: documentation 변경</li>
+<li><code>style</code>: 코드 의미에 영향을 주지 않는, 코드 스타일에 관련된 변경 사항(포맷, 공백, 빼먹은 세미콜론, 함수 이름 변경, 줄간격, 파일 이름, 의미없는 주석 삭제)</li>
+<li><code>refactor</code>: 리팩토링에 대한 커밋(버그를 수정하지 않고 기능을 추가하지 않는 코드 변경)</li>
+<li><code>chore</code>: 패키지 매니저 설정할 경우, 코드 수정 없이 설정을 변경(eslint, prettier…패키지 설정), 이외에도 특정 영역에 들어가기 애매한 잡다한 작업들</li>
+</ul>
+
+
+Emoji | Category | Description
+-- | -- | --
+🎉 | init | Start a project.
+✨ | feat | Introduce new features.
+✏️ | fix | Fix typos.
+🐛 | fix | Fix a bug.
+📝 | docs | Add or update documentation.
+🎨 | style | Improve structure / format of the code.
+♻️ | refactor | Refactor code.
+🔥 | chore | Remove code or files.
+💩 | poop | Write bad code.
+🚚 | chore | Move or rename resources
+🍱 | chore | Add or update assets.
+🔖 | feat/fix | Release / Version tags.
+
+
+<pre><code class="language-markdown">✨: 회원가입 기능 개발
+🐛: 회원가입 시 사용자 이름이 안보이는 버그 수정
+</code></pre>
+<h3>gitmoji 설치 및 작성 방법</h3>
+<pre><code class="language-bash">&gt; npm i -g gitmoji-cli # 글로벌 주의 
+# or
+&gt; brew install gitmoji
+</code></pre>
+<pre><code class="language-bash">git add . # (add 할 것들 스테이징에 올리고) 
+gitmoji -c # 입력해서 이모티콘 선택하고 
+#커밋 타이틀, 커밋 메시지 입력하고
+git push ... #로 origin 브랜치에 넣기
+</code></pre>
+
+## 코딩 컨벤션
+
+- 화살표 함수를 사용합니다.
+- if else 문 사용을 지양하고 early return 패턴을 사용합니다.
+- 스타일드 컴포넌트는 컴포넌트 하단에 작성합니다.
+    - 이를 위해 .eslintrc의 rule에 `"no-use-before-define": "off",` 를 추가합니다
+- 조건부 렌더링 패턴
+    - undefined 배열 처리 패턴: 가독성을 위해 옵셔널 체이닝을 사용합니다.
+        
+        ```jsx
+        array?.map(()=>{})
+        ```
+        
+    - 양자 택일 렌더링 패턴: else를 최대한 지양하고, 코드의 의미 전달을 높일 수 있게 early return 패턴을 사용합니다.
+        
+        ```jsx
+        if (condition)
+        	return <ThisComponent />
+        return <ThatComponent />
+        ```
+        
+    - 부분 조건부 렌더링 패턴:
+        - 옵션이 2개 일 때는 삼항 연산자를 사용합니다.
+        - 옵션이 3개 이상일 때는 object mapping을 사용합니다.
+        - default value가 필요한 경우 nullish coallescing 문법을 사용합니다.
+        
+        ```jsx
+        <span>{title ?? "default"}</span> // 값이 없는 상황에 default 값을 보여줄 때
+        
+        <span>{isIncreased ? "going up!" : "going down hard.."}</span> // boolean일 때
+        
+        <span>{messageMap[message]}</span>
+        ```
+        
+- 비동기 함수를 사용할 때는 콜백 헬 방지를 위해 async/await를 사용합니다.
+- import 경로
+    - 절대경로를 사용합니다.
+    - aliasing을 사용하여 src, components 등의 큰 폴더 경로의 별칭을 설정하여 사용합니다.
+- 컴포넌트안에서 props 객체는 구조분해 할당하여 사용합니다.
+- 커스텀 훅은 배열이 아닌 객체를 반환하도록 합니다.
+- eslint 설정
+    - airbnb extends를 사용합니다.
+    - import문은 외부 모듈과 내부 모듈로 분리합니다.
+    
+    ```jsx
+    // .eslintrc.cjs
+    
+    extends: [airbnb],
+    ```
+    
+    ```json
+    // .eslintrc(eslintrc.js) 파일 안 "overrides" > "rules" 안에 작성 
+    "import/order": [ 
+          "error",
+          {
+            "groups": ["builtin", "external", "internal"],
+            "pathGroups": [
+              {
+                "pattern": "react",
+                "group": "external",
+                "position": "before"
+              }
+            ],
+            "pathGroupsExcludedImportTypes": ["react"],
+            "newlines-between": "always",
+            "alphabetize": {
+              "order": "asc",
+              "caseInsensitive": true
+            }
+          }
+        ],
+    
+    //example .eslintrc.js
+    {
+      "rules": {
+        "quotes": ["error", "double"]
+      },
+    
+      "overrides": [
+        {
+          "rules": {
+            "import/order": [...]
+          }
+        }
+      ]
+    }
+    ```
+    
+- prettier 설정
+    
+    ```json
+    // .prettierrc 
+    
+    {
+      "singleQuote": false,
+      "semi": true,
+      "useTabs": false,
+      "tabWidth": 2,
+      "printWidth": 80,
+    	"bracketSpacing": true,
+      "arrowParens": "always"
+    }
+    ```
+    
+- CSS문 작성 규칙: 다음의 스타일 정의 순서를 지켜 가독성을 높이고 수정을 용이하게 합니다.
+    
+    ```jsx
+    e. 선언 순서
+    const SInput = styled.input`
+      /* 레이아웃 */
+      display: ..
+    	visibility: ..
+      ..
+    
+      /* Box model */
+      width: ..
+      height:..
+      ..
+    
+      /* 폰트 */
+    	font: ..
+      color: ..
+      ..
+    `
+    레이아웃 : display, visibility, overflow, float, clear, position, top, right, bottom, left, z-index
+    
+    BOX : width, height, margin, padding, border
+    
+    폰트 : font, color, letter-spacing, text-align, text-decoration, text-indent, vertical-align, white-space
+    ```
+    
+- String concatenation은 +연산자 대신 템플릿 리터럴을 사용합니다.
+    
+    ```jsx
+    w + "px" // X
+    `${w}px` // O
+    ```
+    
+- 컴포넌트는 재사용성과 범용성을 위해 최대한 dumb하게 유지합니다.
+    - 컴포넌트 외부 스타일에 영향을 미치지 않습니다(전체 마진 등)
+    - 컴포넌트 안에서 api 호출을 하지 않습니다(app.js에서 호출)
+- Semantic 태그 사용을 지향합니다.
+- State로부터 파생된 state를 사용하는 경우, 원활한 동기화를 위해 reference를 사용합니다.
+    
+    ```jsx
+    const [coins, setCoins] = useState([
+      {id: 1, name: "Bitcoin",},
+      {id: 2, name: "Dogecoin",},
+    ]);
+    
+    // 파생된 값을 가진 상태(X)
+    const [selectedCoin, setSelectedCoins] = useState({...});
+    // 파생된 reference를 가진 상태 (○)
+    const [selectedCoinId, setSelectedCoinId] = useState(2);
+    ```
