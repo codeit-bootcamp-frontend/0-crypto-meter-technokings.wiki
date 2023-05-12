@@ -423,3 +423,77 @@ git push ... #로 origin 브랜치에 넣기
     // 파생된 reference를 가진 상태 (○)
     const [selectedCoinId, setSelectedCoinId] = useState(2);
     ```
+
+
+# Tech Stack & Libraries
+
+## 기술 스택
+
+### Language
+
+- Javascript
+- HTML5
+- CSS3
+
+### Framework
+
+- React v18
+
+### State Management
+
+- Zustand
+
+### CSS
+
+- styled components
+
+### Utils
+
+- react-date-picker
+- recharts
+
+### Ajax
+
+- axios
+
+## 라이브러리 선정 기준
+
+### 공통 선정 기준
+
+1. 대중적으로 사용되어 학습 자료가 많고 기술 습득이 쉬운가
+2. 커스텀화가 가능한가
+
+### Chart
+
+- [[Rechart](https://recharts.org/en-US/storybook)](https://recharts.org/en-US/storybook)
+    - 요구사항 기능과 매치되는 점이 많다.
+        - 툴팁 자동 생성
+        - vertical line 호버시 자동 생성
+    - 사용법이 쉬워 2주 프로젝트 기간에 사용하기 적합하다.
+        - prop이 직관적이고 많지 않다.
+    - [https://dillonreedy.github.io/recharts-storybook/?path=/docs/recharts-area-chart--simple](https://dillonreedy.github.io/recharts-storybook/?path=/docs/recharts-area-chart--simple)
+    - 무거운 번들 사이즈
+
+### CSS
+
+- styled-components
+    - js 문법을 사용하여 props등의 자바스크립트 변수를 사용할 수 있어 생산성이 높아진다.
+    - props를 적극 활용하여 디자인 시스템과 비슷한 환경을 구축할 수 있다.
+
+### 상태관리 툴
+
+- Zustand
+    - recoil과 유사한 수준의 쉬운 난이도를 자랑한다.
+    - redux 다음으로 사용자가 많아 참고자료가 많다.
+
+### 협업 툴
+
+- GitHub
+    - 브랜치 관리, 백보드를 통한 task 상황 관리(Projects), 회의록 작성(Wiki) 등 다양한 기능을 사용할 수 있다.
+    - 위 기능을 한 플랫폼으로 통합하여 협업의 능률을 높일 수 있다.
+
+### AJAX
+
+- Axios
+    - 커스텀 인스턴스를 만들어 추상화 및 서비스에 맞는 요청과 응답 세팅이 용이하다.
+    - 사용방법이 직관적이라 팀 프로젝트에 적합하다.
