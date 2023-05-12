@@ -589,57 +589,69 @@ export const ButtonContainer = ({onClick, isDown?})=>{
 - 공통 컴포넌트
     - 가격 설정 버튼
     
-    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f8a4539d-8726-4569-86ab-6cd54476d9b7/Untitled.png)
+    <img width="275" alt="1" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/3fba4d2c-e5e9-431c-9c96-9a345a66a621">
+
     
     - chip
-    
-    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8ba21ca1-4a4b-4fc2-b684-10e26c032a9d/Untitled.png)
-    
+
+<img width="218" alt="2" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/883b0105-71d2-4252-9f3c-6bf761f4776a">
+
     - 유틸리티 버튼
     
-    ![스크린샷 2023-05-12 오전 11.10.38.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/101cc8db-8020-46d3-83ea-c42403d34e37/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2023-05-12_%E1%84%8B%E1%85%A9%E1%84%8C%E1%85%A5%E1%86%AB_11.10.38.png)
+<img width="339" alt="3" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/c377a52b-ebc3-4a2a-bf60-01684bec3df2">
+
+  
     
     - select 버튼
-    
-    ![스크린샷 2023-05-12 오전 11.12.13.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d3ae1fb9-985f-4d02-b7c9-ab073b541b55/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2023-05-12_%E1%84%8B%E1%85%A9%E1%84%8C%E1%85%A5%E1%86%AB_11.12.13.png)
+
+<img width="230" alt="4" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/b4aee871-9203-4a83-bac5-6e6999d95100">
     
     - input
-    
-    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d16035de-629d-4264-9758-ca180fa56e82/Untitled.png)
+
+<img width="552" alt="5" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/737c45be-7dd1-40d1-b5d1-449e8c81c546">
     
     - filter icon
-    
-    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/61ea09b9-aadd-4123-b254-c0c2482c1080/Untitled.png)
+
+<img width="312" alt="6" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/a4f7523a-ca9c-4bba-8d0f-ab04522c3ce8">
+
     
     - sns icon
-    
-    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/cec4e9b2-d796-4dc5-a6fc-84a5cb623583/Untitled.png)
+
+![7](https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/0d2083d0-eb26-4070-ae4c-4c1be8a69de5)
+
     
     - navigate 버튼
-    
-    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/281cf7af-6d49-4738-9e5d-e7e229b5f794/Untitled.png)
+
+![8](https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/817f9627-d6e9-4f25-aaa6-1a2e15b14d33)
     
     - Logo
-    
-    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/116ae635-e56f-4889-a4be-02c93614bef5/Untitled.png)
+
+![9](https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/9a1240ba-73c5-4aa3-98cf-aa3d8bb17bc5)
+
     
 - 페이지 구성 컴포넌트
     - 헤더
     
-    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/acbe8cb3-29c5-4c78-a041-d8d4dc4576fc/Untitled.png)
+    
+![10](https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/845d31d9-0c82-42d0-9773-b0c048741864)
+
     
     - 입력 창
         
-        ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f2136a9f-33e3-4509-88b2-eacb06643583/Untitled.png)
+        
+<img width="319" alt="11" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/442ee007-de9a-4210-87d3-dd8f13107eae">
+
         
     
     - 차트
     
-    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/fa36adcc-2f1c-4815-ad27-4513c76a022a/Untitled.png)
+<img width="577" alt="12" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/22cd1ede-b195-4d91-9e0a-cbca743a1d5a">
+
     
     - 테이블
     
-    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/161dfd45-a7fd-4c6a-9bf7-1d86857e9c75/Untitled.png)
+<img width="647" alt="13" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/33240a0d-f699-4022-807d-7a9b7c176f1d">
+
 
 ## 전역 상태로 관리할 변수들
 
