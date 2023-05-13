@@ -12,77 +12,52 @@
 
 ## Work Flow 
 
-1. Guthub 레포지토리 접속 
-https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings
+1. Guthub 레포지토리 접속 https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings
     
 2. 이슈 생성
+<br/>
+
 ![Frame 29](https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/1fd26438-c83a-4687-b6a6-3d13a5bea41b)
 
 3. 이슈 번호 확인 (브랜치명에 필요)
+<br/>
+
 ![Frame 30](https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/5a194968-fabe-4cdc-95db-ff32d75ee69e)
     
 4. 브랜치 생성후 작업
 
-  #### 방법 (현재)
-
-  - 현재 repo를 fork 딴다. 
-    - 그럼 현재 repo가 upstream, 본인 repo에 있는 fork repo가 origin 
-    - fork repo를 로컬에 clone한 뒤
-    - dev 브랜치를 기준으로 feature 브랜치 등을 분기해서 작업을 끝내고 `git push origin feature` 후에 origin feature 브랜치에서 바로 upstream dev로 PR 날리기
-
-  #### 기본적인 브랜칭 전략 (원래)
-
-    1. 내가 작업할 브랜치 새로 분기 
-        작업 내용에 따라 main에서 분기할 수도, (main bug hotfix) dev에서 분기할 수도(새 기능, dev 브랜치 버그픽스, 리팩토링 등) 있습니다.
-        `git branch refactor/delete_irrelevants/#3` 
-        `git checkout(or switch) refactor/delete_irrelevants/#3`
-        OR        
-        `git checkout -b refactor/delete_irrelevants/#3`        
-        OR        
-        `git switch -c refactor/delete_irrelevants/#3`
-        
-    2. 작업 완료 후 push        
-        `git push origin refactor/delete_irrelevants/#3`
-        
-5. PR날리기    
-    작업한 브랜치 → dev 또는 main 브랜치
+    >1. 현재 repo를 fork 딴다. 
+    >2. 그럼 현재 repo가 upstream repo, 본인 repo에 있는 fork repo가 origin repo가 된다.
+    >3. fork한 origin repo를 로컬에 clone한 뒤 
+    >4. dev 브랜치를 기준으로 feature 브랜치 등을 분기해서 작업을 끝내고 `git push origin feature` 후에 
+       - dev 브랜치를 기준으로 `git switch -c feature/delete_irrelevants/#3` 후에 `git push origin feature/delete_irrelevants/#3`
+    >5. origin feature 브랜치에서 바로 upstream dev로 PR 날린다. (개인 feature => 공용 dev로 PR) 
+    >6. 코드리뷰를 받았다면, 
+    >7. upstream repo의 dev와 origin repo의 dev 브랜치 싱크를 맞춰줘야 한다 (혹은 origin dev 브랜치에서 git pull upstream dev) 
 
 ## 브랜칭 전략과 컨벤션
 
 1. `main` 브랜치: 프로덕션 브랜치(여기에 push하면 netlify의 CI/CD가 실행됨)
-2. `dev`브랜치: **버그 픽스가 아닌** 모든 작업(꼭 새로운 기능이 아니라도 리팩토링, dev 브랜치 버그 픽스 등
+2. `dev`브랜치: **버그 픽스가 아닌** 모든 작업(꼭 새로운 기능이 아니라도 리팩토링, dev 브랜치 버그 픽스 등) + dev 브랜치도 netlify에 배포한다(개발모드) 
 3. `hotfix`브랜치: **버그 픽스** 브랜치, 현재 main브랜치에 있는 버그들을 바로 고치고 merge하는 hotfix 브랜치 역할
 
-이렇게 3개의 브랜치로 운영하면 좋을 것 같습니다. 
-
-현업처럼 release브랜치까지 나눠서 관리하기엔 규모가 작고 인원도 작아 오히려 유지보수하는데 어려울 것 같아서 과감하게 조금 더 가벼운 브랜치 전략으로 선택해봤습니다. (넵넵)
+이렇게 3개의 브랜치로 운영한다. 당장은 dev 브랜치에서 모든 작업을 하므로, hotfix 브랜치를 쓸 일이 없지만, 이후 프로젝트가 끝나고 지속적인 유지/보수를 위해 일단 3개의 브랜치를 운영하는 것으로 한다. 현업처럼 release브랜치까지 나눠서 관리하기엔 규모가 작고 인원도 작아 오히려 유지보수하는데 어려울 것 같아서 과감하게 조금 더 가벼운 브랜치 전략으로 선택했다. 
 
 ### Work Branch Naming Rules
 
-1. `<category>/<description>/<issue-ref>` 순으로 이름을 짓기로 합니다.
+- `<category>/<description>/<issue-ref>` 순으로 이름을 짓기로 한다.
     1. category: `feature`, `bug`, `refactor`로 구분
-    2. description: 간략한 설명(너무 상세할 필요 X), ***kebab-case***로 작성합니다.
+    2. description: 간략한 설명(너무 상세할 필요 X), ***kebab-case***로 작성한다.
     3. issue-ref: 이슈번호
-2. 예시1) `refactor/remove-unused-variables/#1`
+- 예를 들어 
+  예시1) `refactor/remove-unused-variables/#1`
+  <aside>✅ 리팩토링 작업 중 불필요한 변수를 제거하는 작업을 진행한 브랜치이고, 대응하는 이슈번호는 1번이다.</aside>
     
-    <aside>
-    ✅ 리팩토링 작업 중 불필요한 변수를 제거하는 작업을 진행한 브랜치이고, 대응하는 이슈번호는 1번입니다.
+  예시2)`bug/register-form-not-working/#3`
+  <aside>✅ 회원가입 폼 관련 버그(dev브랜치에서 발견된 버그)를 고치는 작업을 진행한 브랜치이고, 대응하는 이슈번호는 3번이다.</aside>
     
-    </aside>
-    
-    예시2)`bug/register-form-not-working/#3`
-    
-    <aside>
-    ✅ 회원가입 폼 관련 버그(dev브랜치에서 발견된 버그)를 고치는 작업을 진행한 브랜치이고, 대응하는 이슈번호는 3번입니다.
-    
-    </aside>
-    
-    예시3)`feature/hover-text/#4`
-    
-    <aside>
-    ✅ 호버 텍스트 기능을 구현하기 위한 작업을 진행한 브랜치이고, 대응하는 이슈 번호는 4번입니다.
-    
-    </aside>
+  예시3)`feature/hover-text/#4`
+  <aside>✅ 호버 텍스트 기능을 구현하기 위한 작업을 진행한 브랜치이고, 대응하는 이슈 번호는 4번이다.</aside>
     
 
 ### Merging Rules
@@ -119,13 +94,11 @@ https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings
 <aside>
 🚨 **Merging Rules 주의** 
 `main`으로 머지하는 경우는 hotfix, 새 버전 출시 말고는 없습니다.
-
 </aside>
 
 ### PR Rules
 
 리뷰어가 코드리뷰가 끝나면 Approve 후 마지막에 리뷰한 리뷰어가 Merge하도록 합니다.
-
 리뷰어가 바로 Approve하지 않고 변경사항을 Request하는 경우 해당 PR을 올린 Assignee가 코드를 수정 후 리뷰를 재요청하도록 합니다.
 
 
@@ -515,16 +488,18 @@ git push ... #로 origin 브랜치에 넣기
 [@케니](https://github.com/SeyoungCho) 
 - Netlify 배포 관리
 - README 업데이트
+- 노션, 슬랙 문서 관리 
 - 슬랙 관리(운영질문, 학습질문, 프로젝트 관련 질문 담당)
 
 [@헨리](https://github.com/wooleejaan?tab=repositories)
 - GitHub 위키
 - 공용 레포
 - GitHub 프로젝트(칸반보드, 로드맵)
+- 노션 내 `프로젝트 때 새로 알게 된 것들(혹은 이건 뭐지 싶은 것들) 모음집` 문서 관리 담당 
 
 [@이안](https://github.com/drizzle96)
 - 회의록 작성 및 업로드
-- 노션 관리(멘토링 때 질문 정리해서 올리기 등, 팀 문서 관리)
+- 모든 질문 담당 (운영, 학습, 프로젝트 관련, 멘토링 등 질문 담당)
 
 
 ## Development 
