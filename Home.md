@@ -1,6 +1,6 @@
-# :city_sunrise: Cryptometer Project (Team Technokings) 
+# 🌇 Cryptometer Project (Team Technokings) 
 
-# :one: Ground Rule
+# 1️⃣ Ground Rule
 
 1. **회의는 화(오프라인), 금(온라인)에 1시간씩 진행한다.**
 2. **회의 시간을 지킵니다.**
@@ -9,7 +9,7 @@
 5. **프로젝트 관련 논의 내용은 즉석에서 오프라인으로 이루어지더라도 반드시 “문서화” 합니다.**
 6. **매일 스크럼 시간(오전 10시)에 칸반보드를 최신화 합니다.**
 
-# :two: Branching strategy & Work Flow
+# 2️⃣ Branching strategy & Work Flow
 
 ## Work Flow 
 
