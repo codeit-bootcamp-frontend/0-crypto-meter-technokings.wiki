@@ -108,75 +108,68 @@
 
 ### 변수
 
-#### case
+>**case**
+>- 일반변수: `camelCase`
+>- 상수: `SCREAM_SNAKE_CASE`
 
-- 일반변수: `camelCase`
-- 상수: `SCREAM_SNAKE_CASE`
-
-#### convention
-
-- 명사로 작성한다.
-- 예외) boolean 변수는 is~ has~ includes~ 등의 현재형 동사로 시작한다.
+>**convention**
+>- 명사로 작성한다.
+>- 예외) boolean 변수는 is~ has~ includes~ 등의 현재형 동사로 시작한다.
 
 ### 함수
 
-#### case
+>**case**
+>- `camelCase`
 
-- `camelCase`
-
-#### convention
-
-- 현재형 동사 + 명사로 작성한다.
-- 핸들러함수: `handle~`로 시작한다.
+>**convention**
+>- 현재형 동사 + 명사로 작성한다.
+>- 핸들러함수: `handle~`로 시작한다.
 
 ### 컴포넌트
 
-#### case
+>**case**
+>- `PascalCase`
 
-- `PascalCase`
+>**convention**
+>- 두 단어 이상의 조합으로 작성한다.
+    
+```
+LoginPage.tsx
+HomeButton.tsx
+```
+    
+>- Styled Component: `S~`로 시작한다.
+    
+```
 
-#### convention
+export const Sdiv = styled.`
+// ...
+margin-top: ${({mgt}) => mgt ?? '0'};
+${({ct}) => css`display: flex; justify-content: center, align-items: center`};
+// ....
 
-- 두 단어 이상의 조합으로 작성한다.
-    
-    ```jsx
-    LoginPage.tsx
-    HomeButton.tsx
-    ```
-    
-- Styled Component: `S~`로 시작한다.
-    
-    ```jsx
-    export const Sdiv = styled.`
-    ...
-    margin-top: ${({mgt}) => mgt ?? '0'};
-    ${({ct}) => css`display: flex; justify-content: center, align-items: center`};
-    ....
-    `
-    ```
+```
 
 ### 파일
 
-#### case
-
-- 컴포넌트: `PascalCase.jsx`
-- 일반 파일 : 전부 소문자로 작성한다. 단어와 단어 사이는 dot으로 구분한다.
+>**case**
+>- 컴포넌트: `PascalCase.jsx`
+>- 일반 파일 : 전부 소문자로 작성한다. 단어와 단어 사이는 dot으로 구분한다.
     
-    ```jsx
-    axios.instance.js
-    ```
+```
+axios.instance.js
+```
 
 ### 폴더
 
-#### case
-
-- 컴포넌트, 페이지 폴더: `PascalCase`
-- 일반 폴더: 소문자, 복수형, `kebab-case` (예: components, pages, hooks, …)
+>**case**
+>- 컴포넌트, 페이지 폴더: `PascalCase`
+>- 일반 폴더: 소문자, 복수형, `kebab-case` (예: components, pages, hooks, …)
 
 
 ## 폴더 구조
 
-```markdown
+```
 	
  ├─ src/
  │  ├─ assets/
@@ -199,15 +192,15 @@
  │  └─ main.jsx
 ```
 
-- assets: 이미지, 폰트 등
-- components: 컴포넌트
-- data: 정적인 고유 데이터 (mock.json, maps 등)
-- services: api 관련 기능들
-- styles: 공용 스타일 관련 폴더
-- utils: 공용 유틸리티 함수들
-- Main.jsx: 엔트리포인트
-- App.jsx: 메인 앱
-- App.css: 메인 앱 스타일 (reset 포함)
+>- assets: 이미지, 폰트 등
+>- components: 컴포넌트
+>- data: 정적인 고유 데이터 (mock.json, maps 등)
+>- services: api 관련 기능들
+>- styles: 공용 스타일 관련 폴더
+>- utils: 공용 유틸리티 함수들
+>- Main.jsx: 엔트리포인트
+>- App.jsx: 메인 앱
+>- App.css: 메인 앱 스타일 (reset 포함)
 
 ## 커밋 컨벤션
 
@@ -253,31 +246,27 @@ git push ... #로 origin 브랜치에 넣기
 
 ## 코딩 컨벤션
 
-- 화살표 함수를 사용합니다.
-- if else 문 사용을 지양하고 early return 패턴을 사용합니다.
-- 스타일드 컴포넌트는 컴포넌트 하단에 작성합니다.
+>- 화살표 함수를 사용합니다.
+>- if else 문 사용을 지양하고 early return 패턴을 사용합니다.
+>- 스타일드 컴포넌트는 컴포넌트 하단에 작성합니다.
     - 이를 위해 .eslintrc의 rule에 `"no-use-before-define": "off",` 를 추가합니다
-- 조건부 렌더링 패턴
+>- 조건부 렌더링 패턴
     - undefined 배열 처리 패턴: 가독성을 위해 옵셔널 체이닝을 사용합니다.
-        
-        ```jsx
+        ```
         array?.map(()=>{})
         ```
         
     - 양자 택일 렌더링 패턴: else를 최대한 지양하고, 코드의 의미 전달을 높일 수 있게 early return 패턴을 사용합니다.
-        
-        ```jsx
+        ```
         if (condition)
         	return <ThisComponent />
         return <ThatComponent />
-        ```
-        
+        ```   
     - 부분 조건부 렌더링 패턴:
         - 옵션이 2개 일 때는 삼항 연산자를 사용합니다.
         - 옵션이 3개 이상일 때는 object mapping을 사용합니다.
         - default value가 필요한 경우 nullish coallescing 문법을 사용합니다.
-        
-        ```jsx
+        ```
         <span>{title ?? "default"}</span> // 값이 없는 상황에 default 값을 보여줄 때
         
         <span>{isIncreased ? "going up!" : "going down hard.."}</span> // boolean일 때
@@ -285,23 +274,23 @@ git push ... #로 origin 브랜치에 넣기
         <span>{messageMap[message]}</span>
         ```
         
-- 비동기 함수를 사용할 때는 콜백 헬 방지를 위해 async/await를 사용합니다.
-- import 경로
+>- 비동기 함수를 사용할 때는 콜백 헬 방지를 위해 async/await를 사용합니다.
+>- import 경로
     - 절대경로를 사용합니다.
     - aliasing을 사용하여 src, components 등의 큰 폴더 경로의 별칭을 설정하여 사용합니다.
-- 컴포넌트안에서 props 객체는 구조분해 할당하여 사용합니다.
-- 커스텀 훅은 배열이 아닌 객체를 반환하도록 합니다.
-- eslint 설정
+>- 컴포넌트안에서 props 객체는 구조분해 할당하여 사용합니다.
+>- 커스텀 훅은 배열이 아닌 객체를 반환하도록 합니다.
+>- eslint 설정
     - airbnb extends를 사용합니다.
     - import문은 외부 모듈과 내부 모듈로 분리합니다.
     
-    ```jsx
+    ```
     // .eslintrc.cjs
     
     extends: [airbnb],
     ```
     
-    ```json
+    ```
     // .eslintrc(eslintrc.js) 파일 안 "overrides" > "rules" 안에 작성 
     "import/order": [ 
           "error",
@@ -339,9 +328,9 @@ git push ... #로 origin 브랜치에 넣기
     }
     ```
     
-- prettier 설정
+>- prettier 설정
     
-    ```json
+    ```
     // .prettierrc 
     
     {
@@ -355,9 +344,9 @@ git push ... #로 origin 브랜치에 넣기
     }
     ```
     
-- CSS문 작성 규칙: 다음의 스타일 정의 순서를 지켜 가독성을 높이고 수정을 용이하게 합니다.
+>- CSS문 작성 규칙: 다음의 스타일 정의 순서를 지켜 가독성을 높이고 수정을 용이하게 합니다.
     
-    ```jsx
+    ```
     e. 선언 순서
     const SInput = styled.input`
       /* 레이아웃 */
@@ -382,20 +371,20 @@ git push ... #로 origin 브랜치에 넣기
     폰트 : font, color, letter-spacing, text-align, text-decoration, text-indent, vertical-align, white-space
     ```
     
-- String concatenation은 +연산자 대신 템플릿 리터럴을 사용합니다.
+>- String concatenation은 +연산자 대신 템플릿 리터럴을 사용합니다.
     
-    ```jsx
+    ```
     w + "px" // X
     `${w}px` // O
     ```
     
-- 컴포넌트는 재사용성과 범용성을 위해 최대한 dumb하게 유지합니다.
+>- 컴포넌트는 재사용성과 범용성을 위해 최대한 dumb하게 유지합니다.
     - 컴포넌트 외부 스타일에 영향을 미치지 않습니다(전체 마진 등)
     - 컴포넌트 안에서 api 호출을 하지 않습니다(app.js에서 호출)
-- Semantic 태그 사용을 지향합니다.
-- State로부터 파생된 state를 사용하는 경우, 원활한 동기화를 위해 reference를 사용합니다.
+>- Semantic 태그 사용을 지향합니다.
+>- State로부터 파생된 state를 사용하는 경우, 원활한 동기화를 위해 reference를 사용합니다.
     
-    ```jsx
+    ```
     const [coins, setCoins] = useState([
       {id: 1, name: "Bitcoin",},
       {id: 2, name: "Dogecoin",},
@@ -412,43 +401,35 @@ git push ... #로 origin 브랜치에 넣기
 
 ## 기술 스택
 
-### Language
+>**Language**
+>- Javascript
+>- HTML5
+>- CSS3
 
-- Javascript
-- HTML5
-- CSS3
+>**Framework**
+>- React v18
 
-### Framework
+>**State Management**
+>- Zustand
 
-- React v18
+>**CSS**
+>- styled components
 
-### State Management
+>**Utils**
+>- react-date-picker
+>- recharts
 
-- Zustand
-
-### CSS
-
-- styled components
-
-### Utils
-
-- react-date-picker
-- recharts
-
-### Ajax
-
-- axios
+>**Ajax**
+>- axios
 
 ## 라이브러리 선정 기준
 
-### 공통 선정 기준
+>**공통 선정 기준**
+>1. 대중적으로 사용되어 학습 자료가 많고 기술 습득이 쉬운가
+>2. 커스텀화가 가능한가
 
-1. 대중적으로 사용되어 학습 자료가 많고 기술 습득이 쉬운가
-2. 커스텀화가 가능한가
-
-### Chart
-
-- [[Rechart](https://recharts.org/en-US/storybook)](https://recharts.org/en-US/storybook)
+>**Chart**
+>- [[Rechart](https://recharts.org/en-US/storybook)](https://recharts.org/en-US/storybook)
     - 요구사항 기능과 매치되는 점이 많다.
         - 툴팁 자동 생성
         - vertical line 호버시 자동 생성
@@ -457,27 +438,23 @@ git push ... #로 origin 브랜치에 넣기
     - [https://dillonreedy.github.io/recharts-storybook/?path=/docs/recharts-area-chart--simple](https://dillonreedy.github.io/recharts-storybook/?path=/docs/recharts-area-chart--simple)
     - 무거운 번들 사이즈
 
-### CSS
-
-- styled-components
+>**CSS**
+>- styled-components
     - js 문법을 사용하여 props등의 자바스크립트 변수를 사용할 수 있어 생산성이 높아진다.
     - props를 적극 활용하여 디자인 시스템과 비슷한 환경을 구축할 수 있다.
 
-### 상태관리 툴
-
-- Zustand
+>**상태관리 툴**
+>- Zustand
     - recoil과 유사한 수준의 쉬운 난이도를 자랑한다.
     - redux 다음으로 사용자가 많아 참고자료가 많다.
 
-### 협업 툴
-
-- GitHub
+>**협업 툴**
+>- GitHub
     - 브랜치 관리, 백보드를 통한 task 상황 관리(Projects), 회의록 작성(Wiki) 등 다양한 기능을 사용할 수 있다.
     - 위 기능을 한 플랫폼으로 통합하여 협업의 능률을 높일 수 있다.
 
-### AJAX
-
-- Axios
+>**AJAX**
+>- Axios
     - 커스텀 인스턴스를 만들어 추상화 및 서비스에 맞는 요청과 응답 세팅이 용이하다.
     - 사용방법이 직관적이라 팀 프로젝트에 적합하다.
 
@@ -592,70 +569,70 @@ export const ButtonContainer = ({onClick, isDown?})=>{
 
 - 공통 컴포넌트
     - 가격 설정 버튼
+    <br/>
     
     <img width="275" alt="1" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/3fba4d2c-e5e9-431c-9c96-9a345a66a621">
-
     
     - chip
+    <br/>
 
 <img width="218" alt="2" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/883b0105-71d2-4252-9f3c-6bf761f4776a">
 
     - 유틸리티 버튼
+    <br/>
     
 <img width="339" alt="3" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/c377a52b-ebc3-4a2a-bf60-01684bec3df2">
-
-  
     
     - select 버튼
+    <br/>
 
 <img width="230" alt="4" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/b4aee871-9203-4a83-bac5-6e6999d95100">
     
     - input
+    <br/>
 
 <img width="552" alt="5" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/737c45be-7dd1-40d1-b5d1-449e8c81c546">
     
     - filter icon
+    <br/>
 
 <img width="312" alt="6" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/a4f7523a-ca9c-4bba-8d0f-ab04522c3ce8">
-
     
     - sns icon
+    <br/>
 
 ![7](https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/0d2083d0-eb26-4070-ae4c-4c1be8a69de5)
-
     
     - navigate 버튼
+    <br/>
 
 ![8](https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/817f9627-d6e9-4f25-aaa6-1a2e15b14d33)
     
     - Logo
+    <br/>
 
 ![9](https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/9a1240ba-73c5-4aa3-98cf-aa3d8bb17bc5)
-
     
 - 페이지 구성 컴포넌트
     - 헤더
-    
+    <br/>
     
 ![10](https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/845d31d9-0c82-42d0-9773-b0c048741864)
-
     
     - 입력 창
-        
+    <br/>
         
 <img width="319" alt="11" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/442ee007-de9a-4210-87d3-dd8f13107eae">
-
-        
     
     - 차트
+    <br/>
     
 <img width="577" alt="12" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/22cd1ede-b195-4d91-9e0a-cbca743a1d5a">
-
     
     - 테이블
+    <br/>
     
 <img width="647" alt="13" src="https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/33240a0d-f699-4022-807d-7a9b7c176f1d">
-
 
 ## 전역 상태로 관리할 변수들
 
