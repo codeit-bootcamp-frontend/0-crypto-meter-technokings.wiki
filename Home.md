@@ -1,6 +1,6 @@
 # :city_sunrise: Cryptometer Project (Team Technokings) 
 
-# 01 Ground Rule
+# :one: Ground Rule
 
 1. **회의는 화(오프라인), 금(온라인)에 1시간씩 진행한다.**
 2. **회의 시간을 지킵니다.**
@@ -9,7 +9,7 @@
 5. **프로젝트 관련 논의 내용은 즉석에서 오프라인으로 이루어지더라도 반드시 “문서화” 합니다.**
 6. **매일 스크럼 시간(오전 10시)에 칸반보드를 최신화 합니다.**
 
-# 02 Branching strategy & Work Flow
+# :two: Branching strategy & Work Flow
 
 ## Work Flow 
 
@@ -103,7 +103,7 @@
 리뷰어가 바로 Approve하지 않고 변경사항을 Request하는 경우 해당 PR을 올린 Assignee가 코드를 수정 후 리뷰를 재요청하도록 합니다.
 
 
-# 03 Convention & Rules
+# 3️⃣ Convention & Rules
 
 ## 네이밍 컨벤션 
 
@@ -398,7 +398,7 @@ git push ... #로 origin 브랜치에 넣기
     ```
 
 
-# 04 Tech Stack & Libraries
+# 4️⃣ Tech Stack & Libraries
 
 ## 기술 스택
 
@@ -459,7 +459,7 @@ git push ... #로 origin 브랜치에 넣기
     - 커스텀 인스턴스를 만들어 추상화 및 서비스에 맞는 요청과 응답 세팅이 용이하다.
     - 사용방법이 직관적이라 팀 프로젝트에 적합하다.
 
-# 05 R & R
+# 5️⃣ R & R
 
 ## Chores
 
@@ -512,7 +512,7 @@ git push ... #로 origin 브랜치에 넣기
     - 지속적인 테스팅
     - 버그 리포팅
 
-# 06 요구사항 분석
+# 6️⃣ 요구사항 분석
 
 ## 요구사항
 
@@ -670,7 +670,7 @@ selectedCoinId를 가지고
 - GET /coins/{selectedCoinId}/market_chart
 - GET /coins/{selectedCoinId}/market_chart/range
 
-# 07 Schedule Plan
+# 7️⃣ Schedule Plan
 
 ## **컴포넌트 스켈레톤 제작(~5/16)**
 
