@@ -36,6 +36,34 @@
     >6. 코드리뷰를 받았다면, 
     >7. upstream repo의 dev와 origin repo의 dev 브랜치 싱크를 맞춰줘야 한다 (혹은 origin dev 브랜치에서 git pull upstream dev) 
 
+>4-1. 브랜치 생성후 작업(보다 자세한 설명)<br/>
+ >a. `개인 로컬 dev`브랜치를 `공용 dev`브랜치와 sync<br/>
+ >b. `개인 로컬 dev`(hotfix의 경우 `로컬 main`)브랜치에서 작업할 새 브랜치 생성<br/>
+
+```
+`git branch refactor/delete_irrelevants/#3` 
+`git checkout(or switch) refactor/delete_irrelevants/#3`
+  
+OR
+    
+`git checkout -b refactor/delete_irrelevants/#3`
+    
+OR
+    
+`git switch -c refactor/delete_irrelevants/#3`
+```
+    
+ >c. 작업 완료 후 push<br/>
+```    
+git push origin refactor/delete_irrelevants/#3
+```
+    
+5. PR날리기
+
+```    
+작업한 브랜치 → 공용 레포의 dev 또는 main 브랜치
+```
+
 ## 브랜칭 전략과 컨벤션
 
 1. `main` 브랜치: 프로덕션 브랜치(여기에 push하면 netlify의 CI/CD가 실행됨)
@@ -62,6 +90,15 @@
     
 
 ### Merging Rules
+
+⭐️⭐️ 작업 전후로 반드시 해야하는 upstream-fork sync 과정 ⭐️⭐️<br/>
+![image 6](https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/e2a5de57-3fab-4363-80d2-65d7c47807eb)
+- 핵심은 공용 dev와 개인 dev를 항상 같은 상태로 유지시키는 것입니다.
+- 수시로 sync해줌으로써 conflict를 최소화할 수 있습니다.
+- 다음의 과정을 작업 전후로 항상 진행하는 것을 원칙으로 합니다.<br/>
+![image 5](https://github.com/codeit-bootcamp-frontend/0-crypto-meter-technokings/assets/110705019/c6f45228-4b90-4aa4-b830-672cbdf2e870)
+
+
 
 1. **새로운 기능을 개발하는 경우 (개인 작업 브랜치 → dev로 머지)**
     1. 깃허브에서 관련 내용의 이슈를 생성합니다.
