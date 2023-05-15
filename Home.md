@@ -189,7 +189,8 @@ LoginPage.tsx
 HomeButton.tsx
 ```
     
->- Styled Component: `S~`로 시작한다.
+>- Styled Component: `S~`로 시작한다.<br/>
+(자체적으로 커스텀한 건 `S.~`으로 작성해서 구분해준다)
     
 ```
 
