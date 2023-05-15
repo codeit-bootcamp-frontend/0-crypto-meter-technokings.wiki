@@ -139,6 +139,19 @@ git push origin refactor/delete_irrelevants/#3
 리뷰어가 코드리뷰가 끝나면 Approve 후 마지막에 리뷰한 리뷰어가 Merge하도록 합니다.
 리뷰어가 바로 Approve하지 않고 변경사항을 Request하는 경우 해당 PR을 올린 Assignee가 코드를 수정 후 리뷰를 재요청하도록 합니다.
 
+## Conflict가 발생했을 때 
+
+### 작업 시작 전 sync 과정에서 Conflict 발생
+git fetch upstream/dev 후 git merge 또는 rebase시 충돌이 발생하면 로컬에서 직접 충돌을 해결합니다.<br/>
+해결 후 충돌 해결에 대한 커밋을 남기고 다시 merge또는 rebase합니다.<br/>
+
+### PR시 unable to merge 
+PR을 생성하는것을 멈추고 로컬에서 git fetch upstream/dev를 하고<br/> 
+로컬에서 직접 충돌을 해결한 뒤, 충돌 해결 커밋을 남기고 다시 PR을 생성합니다.<br/> 
+(제대로 해결했다면 able to merge가 뜨게 되어있습니다)<br/> 
+만약 팀원들과 논의를 거쳐 conflict를 해결해야 하는 상황이면<br/> 
+PR을 unable to merge 상태 그대로 생성한 뒤 리뷰어들과 함께 충돌을 해결합니다.<br/>
+
 
 # 3️⃣ Convention & Rules
 
