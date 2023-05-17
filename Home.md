@@ -546,6 +546,9 @@ git push ... #로 origin 브랜치에 넣기
 
 2. 페이지 구성
 - 컴포넌트 조립
+  - 테이블 & gnb [@이안](https://github.com/drizzle96)
+  - input 보드 [@케니](https://github.com/SeyoungCho)
+  - 차트 [@헨리](https://github.com/wooleejaan?tab=repositories)
 - 반응형
     - 스타일
     - 추가 컴포넌트 (ex. 모달)
@@ -590,6 +593,8 @@ git push ... #로 origin 브랜치에 넣기
     1. 계산 기록을 모두 지울 수 있다.
 
 ### 컴포넌트 구상
+
+>dumb 컴포넌트 이름으로, container 대신 직관적인 presenter 사용하는 걸로 수정!
 
 smart/dumb component architecture strategy (비즈니스 로직과 뷰 로직을 분리)
 
