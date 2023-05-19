@@ -265,7 +265,6 @@ axios.instance.js
 <li><code>chore</code>: 패키지 매니저 설정할 경우, 코드 수정 없이 설정을 변경(eslint, prettier…패키지 설정), 이외에도 특정 영역에 들어가기 애매한 잡다한 작업들</li>
 </ul>
 
-
 Emoji | Category | Description
 -- | -- | --
 🎉 | init | Start a project.
@@ -280,6 +279,10 @@ Emoji | Category | Description
 🚚 | chore | Move or rename resources
 🍱 | chore | Add or update assets.
 🔖 | feat/fix | Release / Version tags.
+🔧 | chore | Add or update configuration files.
+🚨 | chore | Fix compiler / linter warnings.
+📦 | chore | add or update package or compiled files
+💄 | chore | add or update the UI and style files.
 
 
 <pre><code class="language-markdown">✨: 회원가입 기능 개발
